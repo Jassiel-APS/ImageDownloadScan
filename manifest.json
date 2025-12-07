@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Auto Downloader",
+  "version": "1.0.0",
+  "description": "Extrae imágenes de Google Gemini (Mi activity) y las descarga automáticamente.",
+  "permissions": [
+    "downloads",
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://myactivity.google.com/*",
+    "https://lh3.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://myactivity.google.com/product/gemini*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Descargar imágenes de esta página"
+  }
+}
