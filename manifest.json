@@ -24,6 +24,7 @@
     }
   ],
   "action": {
-    "default_title": "Descargar imágenes de esta página"
+    "default_title": "Descargar imágenes de esta página",
+    "default_popup": "popup.html"
   }
 }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gemini Downloader</title>
+  <link rel="stylesheet" href="shared-theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head> 
+<body>
+  <div class="body-wrapper">
+    <div class="container">
+      <header class="popup-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="title">Gemini Downloader</div>
+          <div class="subtitle">Descarga masiva de imágenes</div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:var(--gd-muted)">
+          <div>Última ejecución:</div>
+          <div id="lastRun">—</div>
+        </div>
+      </header>
+      <div class="section">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div class="status-item">
+              <svg class="status-icon success" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" />
+                <path d="M8.5 12.5l2 2 5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Completadas: <strong id="completedCount">0</strong></span>
+            </div>
+
+            <div class="status-item">
+              <svg class="status-icon pending" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6" fill="transparent" />
+                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span>Pendientes: <strong id="pendingCount">0</strong></span>
+            </div>
+
+            <div class="status-item">
+              <svg class="status-icon progress" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span>En progreso: <strong id="progressCount">0</strong></span>
+            </div>
+
+            <div class="status-item">
+              <svg class="status-icon failed" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12,3 2,20 22,20" fill="currentColor" />
+                <path d="M12 8v5" stroke="#071226" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="12" cy="16" r="1" fill="#071226"/>
+              </svg>
+              <span>Fallidas: <strong id="failedCount">0</strong></span>
+            </div>
+          </div>
+          <a id="openStatusLink" href="#" style="font-size:13px;color:var(--gd-primary);text-decoration:none;margin-top:4px">Ver estado completo</a>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="field-label" for="qualitySelect">Calidad:</label>
+        <div class="custom-select">
+          <!-- keep native select hidden for storage/focus fallback -->
+          <select id="qualitySelect" class="native-quality" aria-label="Calidad preferida">
+            <option value="8,4,2">8K → 4K → 2K</option>
+            <option value="4,2">4K → 2K</option>
+            <option value="2">2K solo</option>
+          </select>
+
+          <!-- Fancy custom select UI -->
+          <div class="fancy-select" id="fancyQuality" tabindex="0" role="combobox" aria-expanded="false" aria-controls="fancyQualityList" aria-haspopup="listbox">
+            <div class="fancy-selected" id="fancySelected">8K → 4K → 2K <span class="caret"></span></div>
+            <ul class="fancy-options" id="fancyQualityList" role="listbox" tabindex="-1" aria-hidden="true">
+              <li role="option" data-value="8,4,2" aria-selected="true">8K → 4K → 2K</li>
+              <li role="option" data-value="4,2">4K → 2K</li>
+              <li role="option" data-value="2">2K solo</li>
+            </ul>
+          </div>
+
+          <div id="qualityDesc" class="quality-desc">El máximo nivel de calidad disponible</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="field-label">Preferencias rápidas</label>
+        <div class="toggle-grid" role="group" aria-label="Preferencias rápidas">
+          <div class="toggle-item">
+            <label for="rememberChoice">
+              <input type="checkbox" name="pref" id="rememberChoice" />
+              <span class="label-text">Recordar elección</span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <label for="autoDownload">
+              <input type="checkbox" name="pref" id="autoDownload" />
+              <span class="label-text">Descargar automáticamente</span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <label for="notifyOnFinish">
+              <input type="checkbox" name="pref" id="notifyOnFinish" />
+              <span class="label-text">Notificar</span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <label for="autoRetries">
+              <input type="checkbox" name="pref" id="autoRetries" />
+              <span class="label-text">Reintentos</span>
+            </label>
+          </div>
+
+          <!-- Modo prueba colocado al final de la cuadrícula; Límite siempre visible a su derecha -->
+          <div class="toggle-item">
+            <label for="testMode">
+              <input type="checkbox" name="pref" id="testMode" />
+              <span class="label-text">Modo prueba</span>
+            </label>
+            <div class="test-inline" role="group" aria-label="Límite modo prueba">
+              <label class="small" for="testLimit">Límite:</label>
+              <input id="testLimit" type="number" min="1" value="10" placeholder="10" class="test-input small-input" title="Número máximo de items a procesar en modo prueba" aria-label="Límite modo prueba">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:8px">
+          <button id="saveBtn" class="gd-btn primary">Guardar</button>
+          <button id="retryFailedBtn" class="gd-btn ghost">Reintentar fallidas</button>
+        </div>
+        <button id="clearCompletedBtn" class="gd-btn ghost">Limpiar</button>
+      </div>
+
+      <!-- Debug avanzado removed from popup — use the status page for advanced debug -->
+
+      <div class="section small" id="statusBox">Cargando estado...</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+.body-wrapper{ /* wrapper to provide rounded corners if popup window ignores body radius */ }
+.html, body {height:100%;overflow-x:hidden}
+.body-wrapper{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:var(--popup-radius,14px);box-shadow:none;overflow:visible;display:block;padding:0;border:none}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--gd-surface);color:var(--gd-text);width:320px;min-width:340px;overflow:hidden;font-size:13px;min-height:490px}
+	body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--gd-surface);color:var(--gd-text);/* keep flexible width to avoid forced overflow */max-width:100%;overflow-x:hidden;font-size:13px;min-height:490px}
+.container{background:transparent;color:var(--gd-text);padding:12px;border-radius:var(--popup-radius,14px);box-sizing:border-box;overflow:auto;margin:0;border:none}
+	.container{background:transparent;color:var(--gd-text);padding:12px;border-radius:var(--popup-radius,14px);box-sizing:border-box;overflow-y:auto;overflow-x:hidden;margin:0;border:none}
+
+/* Base font-size inside popup (allow shared-theme to remain authoritative) */
+html, body, .container, .card { font-size:13px }
+.popup-header{padding:6px 4px 12px;color:var(--gd-text)}
+.popup-header .subtitle{color:var(--gd-muted)}
+.title{font-weight:800;font-size:16px}
+.subtitle{font-size:12px;color:var(--gd-muted);margin-top:4px}
+/* .card removed: styles migrated to .container (container is now the primary surface) */
+.section{margin:6px 0}
+.field-label{display:block;font-size:12px;margin-bottom:6px;color:var(--gd-muted)}
+.options{display:block}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input[type=radio]{accent-color:#5b8ef0;width:16px;height:16px}
+.opt span{font-size:13px}
+.card-opt{background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:14px}
+.card-opt:hover{border-color:rgba(91,142,240,0.12);background:linear-gradient(180deg, rgba(91,142,240,0.02), transparent)}
+.status-item{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px;color:var(--gd-text)}
+.popup-header .title{font-size:18px}
+.popup-header .subtitle{font-size:12px;color:var(--gd-muted)}
+.remember input[type=checkbox], .remember input[type=radio]{margin-right:8px}
+details summary{font-weight:600;color:var(--gd-muted);list-style:none}
+details[open] summary{color:var(--gd-text)}
+#lastRun{color:var(--gd-primary);font-weight:600}
+.remember{display:flex;align-items:center;gap:8px}
+.small{font-size:12px;color:var(--gd-muted)}
+.test-row{display:flex;align-items:center;gap:6px}
+.test-input{width:68px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--gd-text)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.gd-btn{padding:8px 12px;border-radius:12px;border:none;color:var(--gd-text);cursor:pointer}
+.gd-btn.primary{background:linear-gradient(180deg,#2670b7,#1d63aa);color:#fff;box-shadow:0 8px 18px rgba(38,112,183,0.12)}
+.gd-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--gd-muted)}
+.gd-btn[disabled]{opacity:0.6}
+.status-badge{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:12px;font-size:12px;color:var(--gd-muted)}
+.test-input:disabled{opacity:0.5}
+
+/* SVG status icons */
+.status-icon{width:18px;height:18px;flex:0 0 18px;margin-right:8px;display:inline-block;vertical-align:middle}
+.status-icon.success{color:#2ecc71}
+.status-icon.pending{color:#f1c40f}
+.status-icon.progress{color:#5b8ef0}
+.status-icon.failed{color:#f39c12}
+
+/* Toggle buttons styled like the provided snippet (input hidden, label with ::before) */
+.toggle-grid{
+    display:grid;
+    /* flexible two columns that can shrink without overflowing */
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:6px;
+    align-items:start;
+    width:100%;
+    box-sizing:border-box;
+}
+.toggle-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:2px 0; /* spacing handled inside label */
+    background:transparent;
+    min-width:0; /* allow shrinking */
+    width:100%;
+    box-sizing:border-box;
+}
+/* Inputs are nested inside labels. Make inputs visually hidden but clickable and style label via :has() when checked */
+.toggle-item label{
+	display:flex;
+	align-items:center;
+	gap:8px;
+	flex:1 1 auto;
+	min-width:0;
+	margin:0;
+	/* reduce left padding so the highlighted background doesn't look too large */
+	/* leave room for the visual checkbox indicator */
+	padding:6px 10px 6px 36px;
+	position:relative;
+	cursor:pointer;
+	transition:all .12s cubic-bezier(.22,.9,.37,1);
+	color:var(--gd-text);
+	font-size:13px;
+	/* allow label text to wrap when space is tight to avoid horizontal overflow */
+	white-space:normal;
+	overflow-wrap:break-word;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	border-radius:12px;
+}
+.toggle-item label::before{
+	content:"";
+	position:absolute;
+	left:12px;
+	width:12px;
+	height:12px;
+	background:transparent;
+	border:2px solid currentColor;
+	border-radius:4px;
+	z-index:0;
+	transition:all .12s cubic-bezier(.22,.9,.37,1);
+}
+/* visually hide the input but keep it clickable inside the label */
+.toggle-item label input{
+	position:absolute;
+	left:12px;
+	width:12px;
+	height:12px;
+	opacity:0;
+	margin:0;
+	padding:0;
+	cursor:pointer;
+}
+/* when checked, color the label background and adjust the small indicator */
+.toggle-item label:has(input:checked){
+	color:#071226;
+	background:var(--toggle-primary, #ffc107);
+	/* ensure checked background doesn't change layout size */
+	box-shadow:0 6px 12px rgba(0,0,0,0.10) inset;
+}
+.toggle-item label:has(input:checked)::before{
+	width:12px;height:12px;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,0.12);
+}
+
+/* .test-inline is a sibling of the label; hide by default and show when the toggle is checked */
+.toggle-item .test-inline{display:none;align-items:center;gap:6px}
+.toggle-item .test-inline .small{display:inline-block;margin-right:6px;color:var(--gd-muted)}
+.toggle-item .test-inline .small-input{width:72px;min-width:56px;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--gd-text);text-align:center}
+.toggle-item .small-input:disabled{opacity:0.45;background:transparent;border-color:rgba(255,255,255,0.04);color:var(--gd-muted);cursor:not-allowed}
+
+/* when the label inside the toggle-item is checked, make the item vertical and show the inline control */
+.toggle-item:has(label input:checked){
+	flex-direction:column;
+	align-items:flex-start;
+}
+.toggle-item:has(label input:checked) .test-inline{
+	display:flex;
+	margin-top:8px;
+	margin-left:0;
+	width:100%;
+	gap:8px;
+	justify-content:flex-start;
+}
+/* highlight the small input when test mode active */
+.toggle-item label:has(input:checked) + .test-inline .small-input{
+	background:#fff;
+	color:#071226;
+	border-color:var(--gd-primary);
+	box-shadow:0 6px 18px rgba(38,112,183,0.06);
+}
+
+/* Inline small area for test limit beside "Modo prueba" */
+.test-inline{display:flex;align-items:center;gap:6px;margin-left:auto}
+.small-input{width:72px;min-width:56px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--gd-text);text-align:center}
+/* When label is checked, highlight the small input with a readable background and border */
+.toggle-item label:has(input:checked) + .test-inline .small-input{
+	background:#fff;
+	color:#071226;
+	border-color:var(--gd-primary);
+	box-shadow:0 6px 18px rgba(38,112,183,0.06);
+}
+.small-input:disabled{opacity:0.45;background:transparent;border-color:rgba(255,255,255,0.04);color:var(--gd-muted);cursor:not-allowed}
+
+@media (max-width:320px){
+	.toggle-grid{grid-template-columns:repeat(1,1fr)}
+	.test-inline{margin-left:8px}
+}
+
+/* Custom select styling for 'Calidad' */
+.custom-select{position:relative;max-width:100%}
+.quality-select{
+	-webkit-appearance:none;
+	-moz-appearance:none;
+	appearance:none;
+	width:100%;
+	padding:10px 40px 10px 12px;
+	border-radius:10px;
+	border:1px solid rgba(255,255,255,0.06);
+	/* use the base background color to match the popup */
+	background:var(--gd-bg);
+	color:var(--gd-text);
+	font-size:14px;
+	cursor:pointer;
+	box-sizing:border-box;
+}
+.quality-select:focus{outline:none;box-shadow:0 6px 20px rgba(38,112,183,0.08)}
+.custom-select::after{
+	/* removed default arrow to avoid duplicating the caret when using .fancy-select */
+	display:none;
+}
+.quality-desc{font-size:12px;color:var(--gd-muted);margin-top:6px}
+
+/* Fancy custom select styles */
+.native-quality{display:none}
+.fancy-select{position:relative;max-width:100%;cursor:pointer}
+.fancy-selected{
+	padding:8px 36px 8px 12px;
+	border-radius:14px;
+	border:1px solid rgba(255,255,255,0.06);
+	/* use surface background for consistency with card */
+	background:var(--gd-surface);
+	color:var(--gd-text);
+	font-size:14px;
+	display:flex;align-items:center;justify-content:space-between;
+}
+.fancy-selected .caret{display:inline-block;margin-left:8px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--gd-muted)}
+.fancy-select.open .fancy-selected{box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.fancy-options{
+	position:absolute;left:0;right:0;top:calc(100% + 8px);
+	/* match base background for the dropdown panel */
+	background:var(--gd-bg);
+	border-radius:12px;padding:6px 6px;margin:0;list-style:none;box-shadow:0 10px 30px rgba(0,0,0,0.45);
+	max-height:220px;overflow:auto;z-index:1200;display:none
+}
+.fancy-options li{padding:10px 12px;border-radius:6px;color:var(--gd-text);cursor:pointer}
+.fancy-options li[aria-selected="true"],.fancy-options li:hover{background:rgba(255,255,255,0.03)}
+.fancy-options li[aria-selected="true"]{font-weight:700}
+.fancy-select.open .fancy-options{display:block}
+
+/* Make the fancy select visually narrower on small screens */
+@media (max-width:360px){
+	.fancy-selected{padding:6px 30px 6px 10px;font-size:13px}
+}
+
+/* Unified popup radii: ensure consistent rounded corners */
+:root { --popup-radius: 14px; }
+
+body, .container, .card, .card-opt, .fancy-selected, .fancy-options, .gd-btn, .status-badge, .status-item, .toggle-item label, .test-input, .small-input, .fancy-options li {
+    border-radius: var(--popup-radius) !important;
+}
+
+/* Slightly smaller radius for very small interactive chips */
+.fancy-options li{ border-radius: 10px !important; }
+

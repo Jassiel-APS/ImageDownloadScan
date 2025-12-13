@@ -1,0 +1,55 @@
+/* Shared theme for Gemini Downloader extension
+   Variables and common classes for popup, status page and injected modals */
+:root{
+  --gd-bg: #071025;
+  --gd-surface: #041028;
+  --gd-primary: #2563eb;
+  --gd-primary-600: #1e40af;
+  --gd-accent: #0b2a45;
+  --gd-text: #e6eef8;
+  --gd-muted: #9fb8d9;
+  --gd-success: #10b981;
+  --gd-warn: #f59e0b;
+  --gd-error: #ef4444;
+  --gd-radius: 10px;
+  --gd-shadow: 0 12px 36px rgba(2,6,23,0.55);
+}
+
+/* Buttons */
+.gd-btn { padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); cursor:pointer; background:var(--gd-surface); color:var(--gd-text); font-weight:600 }
+.gd-btn.primary { background: linear-gradient(90deg, #183a86, var(--gd-primary)); color:#fff; border:none }
+.gd-btn.ghost { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--gd-text) }
+
+/* Card / Surface */
+.gd-card { background: var(--gd-surface); color: var(--gd-text); border-radius: var(--gd-radius); box-shadow: var(--gd-shadow); padding:12px }
+
+/* Modal / Backdrop */
+.gd-backdrop { position:fixed; inset:0; background: rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:2147483647 }
+.gd-modal { background: var(--gd-surface); color:var(--gd-text); border-radius:12px; width:min(920px,92vw); max-width:92vw; padding:20px; box-shadow:0 28px 70px rgba(0,0,0,0.95); border:1px solid rgba(255,255,255,0.04) }
+.gd-modal h3 { margin:0 0 6px; font-size:15px }
+.gd-modal p { margin:0 0 12px; font-size:13px; color:var(--gd-muted) }
+.gd-modal .gd-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px }
+.gd-icon { width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--gd-accent); color:#bfe0ff; font-weight:700; font-size:20px }
+
+/* Toasts */
+.gd-toast-container { position:fixed; right:20px; bottom:84px; display:flex; flex-direction:column; gap:8px; z-index:2147483648 }
+.gd-toast { background: var(--gd-surface); color:var(--gd-text); padding:10px 14px; border-radius:12px; min-width:180px; box-shadow:var(--gd-shadow); transform:translateX(20px); opacity:0; transition:transform .14s ease,opacity .14s ease }
+.gd-toast.show { transform:translateX(0); opacity:1 }
+
+/* Thumbnail */
+.gd-thumb { width:96px; height:64px; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.04) }
+
+/* Utility */
+.gd-muted { color:var(--gd-muted) }
+.small { font-size:12px; color:var(--gd-muted) }
+
+/* Table tweaks for status page */
+.gd-table { width:100%; border-collapse:collapse; background: #fff; border-radius:8px; overflow:hidden }
+.gd-table th, .gd-table td { padding:8px 10px; text-align:left; border-bottom:1px solid #e6e6e6 }
+.gd-table th { background:#f9fafb; font-weight:600 }
+.gd-table tr:nth-child(even){ background:#fbfbfb }
+
+/* Status colors */
+.status-pending { color: var(--gd-warn) }
+.status-complete { color: var(--gd-success) }
+.status-interrupted { color: var(--gd-error) }
